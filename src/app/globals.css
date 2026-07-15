@@ -1,0 +1,288 @@
+/* Fonts are self-hosted via next/font (see layout.tsx) and exposed as
+   --font-serif (Playfair Display) / --font-sans (Lato). */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties (Design Tokens) ── */
+:root {
+  /* Light mode */
+  --color-espresso: #2C1810;
+  --color-caramel: #8B4513;
+  --color-latte: #D2A679;
+  --color-cream: #FDF8F0;
+  --color-sage: #7A8C6E;
+  --color-parchment: #F5ECD7;
+  --color-text-primary: #2C1810;
+  --color-text-secondary: #6B4C3B;
+  --color-text-muted: #9C7B6A;
+  --color-bg: #FDF8F0;
+  --color-bg-card: #FFFFFF;
+  --color-bg-elevated: #F5ECD7;
+  --color-border: rgba(44,24,16,0.12);
+  --color-border-strong: rgba(44,24,16,0.25);
+  --navbar-bg: rgba(253,248,240,0.7);
+  --navbar-border: rgba(44,24,16,0.1);
+}
+
+.dark {
+  /* Dark mode */
+  --color-espresso: #F5ECD7;
+  --color-caramel: #D2A679;
+  --color-latte: #A0522D;
+  --color-cream: #1A0F0A;
+  --color-sage: #8FA882;
+  --color-parchment: #251A14;
+  --color-text-primary: #F5ECD7;
+  --color-text-secondary: #C4956A;
+  --color-text-muted: #9C7B6A;
+  --color-bg: #1A0F0A;
+  --color-bg-card: #251A14;
+  --color-bg-elevated: #2C1810;
+  --color-border: rgba(245,236,215,0.1);
+  --color-border-strong: rgba(245,236,215,0.2);
+  --navbar-bg: rgba(26,15,10,0.8);
+  --navbar-border: rgba(245,236,215,0.08);
+}
+
+/* ── Base Reset & Typography ── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans), "Lato", sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+    /* Prevents single-word orphan lines in headings */
+    text-wrap: balance;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+  }
+
+  /* Branded text selection — small premium cue */
+  ::selection {
+    background: var(--color-caramel);
+    color: var(--color-cream);
+  }
+
+  /* Visible, on-brand keyboard focus */
+  :focus-visible {
+    outline: 2px solid var(--color-caramel);
+    outline-offset: 2px;
+  }
+
+  /* Kill decorative/looping animations for reduced-motion users.
+     Framer Motion side is handled by MotionConfig reducedMotion="user". */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .spin,
+    .animate-pulse,
+    .eyebrow-badge::after {
+      animation: none !important;
+    }
+  }
+}
+
+/* ── Utility Classes ── */
+@layer utilities {
+  /* Glassmorphism */
+  .glass {
+    background: var(--navbar-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--navbar-border);
+  }
+
+  .glass-card {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .dark .glass-card {
+    background: rgba(37,26,20,0.6);
+    border: 1px solid rgba(245,236,215,0.1);
+  }
+
+  /* Text gradient */
+  .text-gradient-caramel {
+    background: linear-gradient(135deg, #8B4513, #D2A679);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-sage {
+    background: linear-gradient(135deg, #7A8C6E, #8FA882);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Noise texture overlay */
+  .texture-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Hover underline */
+  .hover-underline {
+    position: relative;
+  }
+  .hover-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #8B4513, #D2A679);
+    transition: width 0.3s ease;
+  }
+  .hover-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Aesthetic eyebrow badge — premium coffee-editorial style */
+  .eyebrow-badge {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-[0.25em] uppercase;
+    background: linear-gradient(135deg, rgba(139,69,19,0.1), rgba(210,166,121,0.15));
+    border: 1px solid rgba(210,166,121,0.3);
+    color: #8B4513;
+    box-shadow: 0 2px 16px rgba(139,69,19,0.08), inset 0 1px 0 rgba(255,255,255,0.4);
+    backdrop-filter: blur(6px);
+    position: relative;
+    overflow: hidden;
+  }
+  /* Sheen sweep on eyebrow badge */
+  .eyebrow-badge::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: badge-sheen 4s ease-in-out infinite;
+  }
+  @keyframes badge-sheen {
+    0%   { left: -60%; }
+    40%  { left: 120%; }
+    100% { left: 120%; }
+  }
+  .dark .eyebrow-badge {
+    background: linear-gradient(135deg, rgba(210,166,121,0.08), rgba(160,82,45,0.14));
+    border-color: rgba(210,166,121,0.25);
+    color: #D2A679;
+    box-shadow: 0 2px 16px rgba(210,166,121,0.06), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  /* Scroll-triggered parallax helper */
+  .parallax-container {
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  /* Card base */
+  .card-organic {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 24px rgba(44,24,16,0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-organic:hover {
+    box-shadow: 0 20px 60px rgba(44,24,16,0.15);
+  }
+
+  /* Decorative circle */
+  .orb {
+    border-radius: 50%;
+    filter: blur(60px);
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* Loading skeleton — caramel-tinted shimmer, theme aware */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      100deg,
+      rgba(139, 69, 19, 0.08) 30%,
+      rgba(210, 166, 121, 0.2) 50%,
+      rgba(139, 69, 19, 0.08) 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  .dark .skeleton {
+    background: linear-gradient(
+      100deg,
+      rgba(245, 236, 215, 0.06) 30%,
+      rgba(210, 166, 121, 0.14) 50%,
+      rgba(245, 236, 215, 0.06) 70%
+    );
+    background-size: 200% 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ── Legacy spin animation (kept for existing images) ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 40s linear infinite;
+}
+
+/* ── Scroll-snap carousel (Testimonials) ── */
+.snap-carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+.snap-carousel::-webkit-scrollbar {
+  display: none;
+}
